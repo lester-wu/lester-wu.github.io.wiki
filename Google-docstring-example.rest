@@ -1,0 +1,228 @@
+# -*- coding: utf-8 -*-
+"""Example Google style docstrings.
+
+This module demonstrates documentation as specified by the
+`Google Python Style Guide`_.
+Docstrings may extend over multiple lines. Sections are created
+with a section header and a colon followed by a block of indented text.
+
+Example:
+    There are multiple ways to use `Example` or `Examples`, in this case we use
+    a single colon `:` allowing us to use text.
+
+    If we wish to display a codeblock you may use double-colon `::`
+    ::
+
+        Just like this
+
+Example::
+
+    my_string = "Alternatively you can just use a codeblock with double-colon"
+    string2 = "This is just an example that will remain unexecuted"
+
+Examples::
+
+    >>> foo = "You can add chevrons to enable doctest on your codeblock"
+    >>> " ".join(foo.split(" ")[::-1])
+    codeblock your on doctest enable to chevrons addcan You
+
+Section breaks are created by resuming unindented text. Section breaks
+are also implicitly created anytime a new section starts.
+
+.. _Google Python Style Guide: http://google.github.io/styleguide/pyguide.html
+"""
+import typing
+
+_private_module_level_variable: int = 12345
+"""This would not show in documentation."""
+
+public_module_level_variable: int = 98765
+"""Module level variable documented inline.
+
+The docstring may span multiple lines.
+"""
+
+
+class ExampleClass(object):
+    """The summary line for a class docstring should fit on one line.
+
+    Attributes may be documented inline with the attribute's declaration.
+
+    If the `__init__` method contains any notable behaviour it should be
+    documented here.
+
+    Raise:
+        ValueError: raise on instantiation if input out of bound
+    """
+
+    CLASS_LEVEL_VARS: str = "str"
+    """The class attribute should be documented here."""
+
+    def __init__(self, param1: int, param2: int, param3: str):
+        if param1 > param2:
+            raise ValueError()
+
+    @property
+    def readonly_property(self) -> str:
+        """Properties should be documented in their getter method."""
+        return "readonly_property"
+
+    @property
+    def readwrite_property(self) -> typing.List[str]:
+        """Properties with both a getter and setter
+        should only be documented in their getter method.
+
+        If the setter method contains notable behavior, it should be
+        documented here.
+        """
+        return ["readwrite_property"]
+
+    @readwrite_property.setter
+    def readwrite_property(self, value: str):
+        self._value = value
+
+    def example_method(self, param1: int, param2: int) -> bool:
+        """Class methods are similar to regular functions."""
+        return True
+
+    def __special__(self):
+        """By default special members with docstrings are not included.
+
+        Special members are any methods or attributes that start with and
+        end with a double underscore.
+        """
+        pass
+
+    def __special_without_docstring__(self):
+        pass
+
+    def _private(self):
+        """By default private members are not included.
+
+        Private members are any methods or attributes that start with an
+        underscore and are *not* special. By default they are not included
+        in the output.
+        """
+        pass
+
+    def _private_without_docstring(self):
+        pass
+
+
+class ExampleError(Exception):
+    """Exceptions are documented in the same way as classes.
+
+    If the `__init__` method contains any notable behaviour it should be
+    documented here.
+    """
+
+    def __init__(self, msg: str, code: str):
+        self.msg = msg
+        self.code = code
+
+
+def module_level_function(
+    param1: int, param2: bool = None, *args: object, **kwargs: object
+) -> bool:
+    """This is an example of a module level function.
+
+    Raises:
+        AttributeError: The `Raises` section is a list of all exceptions
+            that are relevant to the interface.
+        ValueError: If `param2` is equal to `param1`.
+    """
+    if param1 == param2:
+        raise ValueError("param1 may not be equal to param2")
+    return True
+
+
+def example_of_keywords() -> None:
+    """Napoleon keyword.
+
+    There are a many keywords provided by `napoleon` which inform rendereing of
+    the documentation. Each section will be rendered and highlighted
+    differently.
+
+    Danger:
+        When something really bad could happen!
+
+    Warning:
+        When something could go wrong if you aren't careful.
+
+    Note:
+        When you want to bring something to attention, but it's not super
+        important.
+
+    Important:
+        Make sure to read this, it contains key information.
+
+    Tip:
+        Quick hints to help the struggling developer.
+
+    See Also:
+        Related subjects to help build context.
+
+    Example:
+        How to use the thing. Include a codeblock:
+        ::
+
+            print("Here is some code")
+
+        Or even a doctset:
+        ::
+
+            >>> print("And now it's running")
+            And now it's running
+
+    Raise:
+        AttributeError: The `Raises` section is a list of all exceptions
+            that are relevant to the interface.
+        ValueError: If `param2` is equal to `param1`.
+    """
+
+
+def example_of_rst() -> None:
+    """Common RestructureText syntax.
+
+    Below you will find some examples of RST, these will be rendered similarly
+    to markdown and display nicely in the HTML documentation.
+
+    *italic*
+    **bold**
+    `python <www.python.org>`_
+    `RST Syntax Page`_
+
+    .. _RST Syntax Page: https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html
+
+    * This is a bulleted list.
+    * It has two items, the second
+      item uses two lines. (note the indentation)
+
+    1. This is a numbered list.
+    2. It has two items too.
+
+    #. This is a numbered list.
+    #. It has two items too.
+
+    +------------+------------+-----------+
+    | Header 1   | Header 2   | Header 3  |
+    +============+============+===========+
+    | body row 1 | column 2   | column 3  |
+    +------------+------------+-----------+
+    """
+
+
+def example_of_ref():
+    """Examples for add cross-referencing to module/class/method/function.
+
+
+    Examples:
+        - Link to module:
+            :mod:`docstring_examples.google`
+        - Link to class:
+            :class:`docstring_examples.google.ExampleClass`
+        - Link to method:
+            :meth:`docstring_examples.google.ExampleClass.example_method`
+        - Link to function:
+            :func:`docstring_examples.google.module_level_function`
+    """
