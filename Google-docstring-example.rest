@@ -1,228 +1,249 @@
-"""Example Google style docstrings.
+
+docstring_examples package
+**************************
+
+
+Submodules
+==========
+
+
+docstring_examples.google module
+================================
+
+Example Google style docstrings.
 
 This module demonstrates documentation as specified by the
-`Google Python Style Guide`_.
+`Google Python Style Guide <http://google.github.io/styleguide/pyguide.html>`_.
 Docstrings may extend over multiple lines. Sections are created
 with a section header and a colon followed by a block of indented text.
 
+-[ Example ]-
+
+There are multiple ways to use *Example* or *Examples*, in this case we use
+a single colon *:* allowing us to use text.
+
+If we wish to display a codeblock you may use double-colon *::*
+
+::
+
+   Just like this
+
 Example:
-    There are multiple ways to use `Example` or `Examples`, in this case we use
-    a single colon `:` allowing us to use text.
 
-    If we wish to display a codeblock you may use double-colon `::`
-    ::
+::
 
-        Just like this
+   my_string = "Alternatively you can just use a codeblock with double-colon"
+   string2 = "This is just an example that will remain unexecuted"
 
-Example::
+Examples:
 
-    my_string = "Alternatively you can just use a codeblock with double-colon"
-    string2 = "This is just an example that will remain unexecuted"
+::
 
-Examples::
-
-    >>> foo = "You can add chevrons to enable doctest on your codeblock"
-    >>> " ".join(foo.split(" ")[::-1])
-    codeblock your on doctest enable to chevrons addcan You
+   >>> foo = "You can add chevrons to enable doctest on your codeblock"
+   >>> " ".join(foo.split(" ")[::-1])
+   codeblock your on doctest enable to chevrons addcan You
 
 Section breaks are created by resuming unindented text. Section breaks
 are also implicitly created anytime a new section starts.
 
-.. _Google Python Style Guide: http://google.github.io/styleguide/pyguide.html
-"""
+**class docstring_examples.google.ExampleClass(param1, param2, param3)**
 
-import typing
+   Bases: ``object``
 
-_private_module_level_variable: int = 12345
-"""This would not show in documentation."""
+   The summary line for a class docstring should fit on one line.
 
-public_module_level_variable: int = 98765
-"""Module level variable documented inline.
+   Attributes may be documented inline with the attribute’s declaration.
 
-The docstring may span multiple lines.
-"""
+   If the *__init__* method contains any notable behaviour it should be
+   documented here.
 
+   :Raises:          
+      **ValueError** – raise on instantiation if input out of bound
 
-class ExampleClass(object):
-    """The summary line for a class docstring should fit on one line.
+   :Parameters:      
+      * **param1** (``int``) – 
 
-    Attributes may be documented inline with the attribute's declaration.
+      * **param2** (``int``) – 
 
-    If the `__init__` method contains any notable behaviour it should be
-    documented here.
+      * **param3** (``str``) – 
 
-    Raise:
-        ValueError: raise on instantiation if input out of bound
-    """
+   ``CLASS_LEVEL_VARS: str = 'str'``
 
-    CLASS_LEVEL_VARS: str = "str"
-    """The class attribute should be documented here."""
+      The class attribute should be documented here.
 
-    def __init__(self, param1: int, param2: int, param3: str):
-        if param1 > param2:
-            raise ValueError()
+   **example_method(param1, param2)**
 
-    @property
-    def readonly_property(self) -> str:
-        """Properties should be documented in their getter method."""
-        return "readonly_property"
+      Class methods are similar to regular functions.
 
-    @property
-    def readwrite_property(self) -> typing.List[str]:
-        """Properties with both a getter and setter
-        should only be documented in their getter method.
+      :Parameters:      
+         * **param1** (``int``) – 
 
-        If the setter method contains notable behavior, it should be
-        documented here.
-        """
-        return ["readwrite_property"]
+         * **param2** (``int``) – 
 
-    @readwrite_property.setter
-    def readwrite_property(self, value: str):
-        self._value = value
+      :Return type:     
+         ``bool``
 
-    def example_method(self, param1: int, param2: int) -> bool:
-        """Class methods are similar to regular functions."""
-        return True
+   **property readonly_property**
 
-    def __special__(self):
-        """By default special members with docstrings are not included.
+      Properties should be documented in their getter method.
 
-        Special members are any methods or attributes that start with and
-        end with a double underscore.
-        """
-        pass
+      :Return type:     
+         ``str``
 
-    def __special_without_docstring__(self):
-        pass
+   **property readwrite_property**
 
-    def _private(self):
-        """By default private members are not included.
+      Properties with both a getter and setter
+      should only be documented in their getter method.
 
-        Private members are any methods or attributes that start with an
-        underscore and are *not* special. By default they are not included
-        in the output.
-        """
-        pass
+      If the setter method contains notable behavior, it should be
+      documented here.
 
-    def _private_without_docstring(self):
-        pass
+      :Return type:     
+         ``typing.List``[``str``]
 
+**exception docstring_examples.google.ExampleError(msg, code)**
 
-class ExampleError(Exception):
-    """Exceptions are documented in the same way as classes.
+   Bases: ``Exception``
 
-    If the `__init__` method contains any notable behaviour it should be
-    documented here.
-    """
+   Exceptions are documented in the same way as classes.
 
-    def __init__(self, msg: str, code: str):
-        self.msg = msg
-        self.code = code
+   If the *__init__* method contains any notable behaviour it should be
+   documented here.
 
+   :Parameters:      
+      * **msg** (``str``) – 
 
-def module_level_function(
-    param1: int, param2: bool = None, *args: object, **kwargs: object
-) -> bool:
-    """This is an example of a module level function.
+      * **code** (``str``) – 
 
-    Raises:
-        AttributeError: The `Raises` section is a list of all exceptions
+**docstring_examples.google.example_of_keywords()**
+
+   Napoleon keyword.
+
+   There are a many keywords provided by *napoleon* which inform rendereing of
+   the documentation. Each section will be rendered and highlighted
+   differently.
+
+   Danger: When something really bad could happen!
+
+   Warning: When something could go wrong if you aren’t careful.
+
+   Note: When you want to bring something to attention, but it’s not super
+      important.
+
+   Important: Make sure to read this, it contains key information.
+
+   Tip: Quick hints to help the struggling developer.
+
+   Related subjects to help build context.
+
+   -[ Example ]-
+
+   How to use the thing. Include a codeblock:
+
+   ::
+
+      print("Here is some code")
+
+   Or even a doctset:
+
+   ::
+
+      >>> print("And now it's running")
+      And now it's running
+
+   :Raises:          
+      * **AttributeError** – The *Raises* section is a list of all exceptions
             that are relevant to the interface.
-        ValueError: If `param2` is equal to `param1`.
-    """
-    if param1 == param2:
-        raise ValueError("param1 may not be equal to param2")
-    return True
 
+      * **ValueError** – If *param2* is equal to *param1*.
 
-def example_of_keywords() -> None:
-    """Napoleon keyword.
+   :Return type:     
+      ``None``
 
-    There are a many keywords provided by `napoleon` which inform rendereing of
-    the documentation. Each section will be rendered and highlighted
-    differently.
+**docstring_examples.google.example_of_ref()**
 
-    Danger:
-        When something really bad could happen!
+   Examples for add cross-referencing to module/class/method/function.
 
-    Warning:
-        When something could go wrong if you aren't careful.
+   -[ Examples ]-
 
-    Note:
-        When you want to bring something to attention, but it's not super
-        important.
+   * Link to module:
+        ``docstring_examples.google``
 
-    Important:
-        Make sure to read this, it contains key information.
+   * Link to class:
+        ``docstring_examples.google.ExampleClass``
 
-    Tip:
-        Quick hints to help the struggling developer.
+   * Link to method:
+        ``docstring_examples.google.ExampleClass.example_method()``
 
-    See Also:
-        Related subjects to help build context.
+   * Link to function:
+        ``docstring_examples.google.module_level_function()``
 
-    Example:
-        How to use the thing. Include a codeblock:
-        ::
+**docstring_examples.google.example_of_rst()**
 
-            print("Here is some code")
+   Common RestructureText syntax.
 
-        Or even a doctset:
-        ::
+   Below you will find some examples of RST, these will be rendered similarly
+   to markdown and display nicely in the HTML documentation.
 
-            >>> print("And now it's running")
-            And now it's running
+   *italic*
+   **bold**
+   `python <www.python.org>`_
+   `RST Syntax Page <https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html>`_
 
-    Raise:
-        AttributeError: The `Raises` section is a list of all exceptions
+   * This is a bulleted list.
+
+   * It has two items, the second
+     item uses two lines. (note the indentation)
+
+   1. This is a numbered list.
+
+   2. It has two items too.
+
+   3. This is a numbered list.
+
+   4. It has two items too.
+
+   +--------------+--------------+-------------+
+   | Header 1     | Header 2     | Header 3    |
+   +==============+==============+=============+
+   | body row 1   | column 2     | column 3    |
+   +--------------+--------------+-------------+
+
+   :Return type:     
+      ``None``
+
+**docstring_examples.google.module_level_function(param1, param2=None, *args, **kwargs)**
+
+   This is an example of a module level function.
+
+   :Raises:          
+      * **AttributeError** – The *Raises* section is a list of all exceptions
             that are relevant to the interface.
-        ValueError: If `param2` is equal to `param1`.
-    """
+
+      * **ValueError** – If *param2* is equal to *param1*.
+
+   :Parameters:      
+      * **param1** (``int``) – 
+
+      * **param2** (``typing.Optional``[``bool``]) – 
+
+      * **args** (``object``) – 
+
+      * **kwargs** (``object``) – 
+
+   :Return type:     
+      ``bool``
+
+``docstring_examples.google.public_module_level_variable: int = 98765``
+
+   Module level variable documented inline.
+
+   The docstring may span multiple lines.
 
 
-def example_of_rst() -> None:
-    """Common RestructureText syntax.
+Module contents
+===============
 
-    Below you will find some examples of RST, these will be rendered similarly
-    to markdown and display nicely in the HTML documentation.
+Single line description of purpose of the package.
 
-    *italic*
-    **bold**
-    `python <www.python.org>`_
-    `RST Syntax Page`_
-
-    .. _RST Syntax Page: https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html
-
-    * This is a bulleted list.
-    * It has two items, the second
-      item uses two lines. (note the indentation)
-
-    1. This is a numbered list.
-    2. It has two items too.
-
-    #. This is a numbered list.
-    #. It has two items too.
-
-    +------------+------------+-----------+
-    | Header 1   | Header 2   | Header 3  |
-    +============+============+===========+
-    | body row 1 | column 2   | column 3  |
-    +------------+------------+-----------+
-    """
-
-
-def example_of_ref():
-    """Examples for add cross-referencing to module/class/method/function.
-
-
-    Examples:
-        - Link to module:
-            :mod:`docstring_examples.google`
-        - Link to class:
-            :class:`docstring_examples.google.ExampleClass`
-        - Link to method:
-            :meth:`docstring_examples.google.ExampleClass.example_method`
-        - Link to function:
-            :func:`docstring_examples.google.module_level_function`
-    """
+Add more detailed explanation if needed.
