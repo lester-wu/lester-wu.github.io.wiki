@@ -1,0 +1,249 @@
+
+docstring_examples package
+**************************
+
+
+Submodules
+==========
+
+
+docstring_examples.google module
+================================
+
+Example Google style docstrings.
+
+This module demonstrates documentation as specified by the
+`Google Python Style Guide <http://google.github.io/styleguide/pyguide.html>`_.
+Docstrings may extend over multiple lines. Sections are created
+with a section header and a colon followed by a block of indented text.
+
+-[ Example ]-
+
+There are multiple ways to use *Example* or *Examples*, in this case we use
+a single colon *:* allowing us to use text.
+
+If we wish to display a codeblock you may use double-colon *::*
+
+::
+
+    Just like this
+
+Example:
+
+::
+
+    my_string = "Alternatively you can just use a codeblock with double-colon"
+    string2 = "This is just an example that will remain unexecuted"
+
+Examples:
+
+::
+
+    >>> foo = "You can add chevrons to enable doctest on your codeblock"
+    >>> " ".join(foo.split(" ")[::-1])
+    codeblock your on doctest enable to chevrons addcan You
+
+Section breaks are created by resuming unindented text. Section breaks
+are also implicitly created anytime a new section starts.
+
+**class docstring_examples.google.ExampleClass(param1, param2, param3)**
+
+    Bases: ``object``
+
+    The summary line for a class docstring should fit on one line.
+
+    Attributes may be documented inline with the attribute’s declaration.
+
+    If the *__init__* method contains any notable behaviour it should be
+    documented here.
+
+    :Raises:          
+        **ValueError** – raise on instantiation if input out of bound
+
+    :Parameters:      
+        * **param1** (``int``) – 
+
+        * **param2** (``int``) – 
+
+        * **param3** (``str``) – 
+
+    ``CLASS_LEVEL_VARS: str = 'str'``
+
+        The class attribute should be documented here.
+
+    **example_method(param1, param2)**
+
+        Class methods are similar to regular functions.
+
+        :Parameters:      
+            * **param1** (``int``) – 
+
+            * **param2** (``int``) – 
+
+        :Return type:     
+            ``bool``
+
+    ``property readonly_property: str``
+
+        Properties should be documented in their getter method.
+
+        :Return type:     
+            ``str``
+
+    ``property readwrite_property: List[str]``
+
+        Properties with both a getter and setter
+        should only be documented in their getter method.
+
+        If the setter method contains notable behavior, it should be
+        documented here.
+
+        :Return type:     
+            ``typing.List``[``str``]
+
+**exception docstring_examples.google.ExampleError(msg, code)**
+
+    Bases: ``Exception``
+
+    Exceptions are documented in the same way as classes.
+
+    If the *__init__* method contains any notable behaviour it should be
+    documented here.
+
+    :Parameters:      
+        * **msg** (``str``) – 
+
+        * **code** (``str``) – 
+
+**docstring_examples.google.example_of_keywords()**
+
+    Napoleon keyword.
+
+    There are a many keywords provided by *napoleon* which inform rendereing of
+    the documentation. Each section will be rendered and highlighted
+    differently.
+
+    Danger: When something really bad could happen!
+
+    Warning: When something could go wrong if you aren’t careful.
+
+    Note: When you want to bring something to attention, but it’s not super
+        important.
+
+    Important: Make sure to read this, it contains key information.
+
+    Tip: Quick hints to help the struggling developer.
+
+    Related subjects to help build context.
+
+    -[ Example ]-
+
+    How to use the thing. Include a codeblock:
+
+    ::
+
+        print("Here is some code")
+
+    Or even a doctset:
+
+    ::
+
+        >>> print("And now it's running")
+        And now it's running
+
+    :Raises:          
+        * **AttributeError** – The *Raises* section is a list of all exceptions
+              that are relevant to the interface.
+
+        * **ValueError** – If *param2* is equal to *param1*.
+
+    :Return type:     
+        ``None``
+
+**docstring_examples.google.example_of_ref()**
+
+    Examples for add cross-referencing to module/class/method/function.
+
+    -[ Examples ]-
+
+    * Link to module:
+          ``docstring_examples.google``
+
+    * Link to class:
+          ``docstring_examples.google.ExampleClass``
+
+    * Link to method:
+          ``docstring_examples.google.ExampleClass.example_method()``
+
+    * Link to function:
+          ``docstring_examples.google.module_level_function()``
+
+**docstring_examples.google.example_of_rst()**
+
+    Common RestructureText syntax.
+
+    Below you will find some examples of RST, these will be rendered similarly
+    to markdown and display nicely in the HTML documentation.
+
+    *italic*
+    **bold**
+    `python <www.python.org>`_
+    `RST Syntax Page <https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html>`_
+
+    * This is a bulleted list.
+
+    * It has two items, the second
+      item uses two lines. (note the indentation)
+
+    1. This is a numbered list.
+
+    2. It has two items too.
+
+    3. This is a numbered list.
+
+    4. It has two items too.
+
+    +--------------+--------------+-------------+
+    | Header 1     | Header 2     | Header 3    |
+    +==============+==============+=============+
+    | body row 1   | column 2     | column 3    |
+    +--------------+--------------+-------------+
+
+    :Return type:     
+        ``None``
+
+**docstring_examples.google.module_level_function(param1, param2=None, *args, **kwargs)**
+
+    This is an example of a module level function.
+
+    :Raises:          
+        * **AttributeError** – The *Raises* section is a list of all exceptions
+              that are relevant to the interface.
+
+        * **ValueError** – If *param2* is equal to *param1*.
+
+    :Parameters:      
+        * **param1** (``int``) – 
+
+        * **param2** (``typing.Optional``[``bool``]) – 
+
+        * **args** (``object``) – 
+
+        * **kwargs** (``object``) – 
+
+    :Return type:     
+        ``bool``
+
+``docstring_examples.google.public_module_level_variable: int = 98765``
+
+    Module level variable documented inline.
+
+    The docstring may span multiple lines.
+
+
+Module contents
+===============
+
+Single line description of purpose of the package.
+
+Add more detailed explanation if needed.
