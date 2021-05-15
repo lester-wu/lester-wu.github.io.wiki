@@ -1,0 +1,21 @@
+
+Welcome to docstring_examples’s documentation!
+**********************************************
+
+
+Contents:
+^^^^^^^^^
+
+* `docstring_examples package <wiki/Docstring_Examples>`_
+  * `Submodules <wiki/Docstring_Examples#submodules>`_
+  * `docstring_examples.google module <wiki/Docstring_Examples#module-docstring_examples.google>`_
+  * `Module contents <wiki/Docstring_Examples#module-docstring_examples>`_
+
+Indices and tables
+******************
+
+* `Index <wiki/Genindex>`_
+
+* `Module Index <wiki/Py-Modindex>`_
+
+* `Search Page <wiki/Search>`_
