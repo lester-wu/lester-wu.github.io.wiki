@@ -8,7 +8,7 @@ Contents:
 
 * `docstring_examples package <wiki/Docstring_Examples>`_
   * `Submodules <wiki/Docstring_Examples#submodules>`_
-  * `docstring_examples.google module <wiki/Docstring_Examples#module-docstring_examples.google>`_
+  * `docstring_examples.google module <wiki/Docstring_Examples#docstring_examples.google.ExampleClass.example_method>`_
   * `Module contents <wiki/Docstring_Examples#module-docstring_examples>`_
 
 Indices and tables
